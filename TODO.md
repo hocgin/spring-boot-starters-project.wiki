@@ -1,13 +1,13 @@
 ### ws-spring-boot-starter 
 ```shell
- main <-(1)-> salve
-  |             | 
- (2)           (2)
-  v             v
-driver        driver
+ main <-(1)-> secondary
+  |              | 
+ (2)            (2)
+  v              v
+driver         driver
 
 
 (1) 路由表: node 中 driver 的 node 位置表。考虑由 redis 或 cache 来实现，设备上/下线 node 之间互相同步维护。
-(1) main 选举: salve 定期
+(1) main 选举: secondary 定期
 (2) ws 协议: node 与 driver 使用 ws 协议连接。
 ```
