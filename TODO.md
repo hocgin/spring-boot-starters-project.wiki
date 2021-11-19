@@ -1,5 +1,9 @@
 ### ws-spring-boot-starter 
 ```shell
+server         server
+  |              | 
+ (3)            (3)
+  v              v
  main <-(1)-> secondary
   |              | 
  (2)            (2)
