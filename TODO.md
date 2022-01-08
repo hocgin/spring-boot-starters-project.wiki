@@ -1,4 +1,10 @@
 ### ws-spring-boot-starter 
+广播: `/topic/*` or `/queue/*`
+点对点: `/user/*`
+ 
+
+
+##
 ```shell
   server          server         server
     |               |              |
