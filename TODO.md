@@ -1,7 +1,32 @@
 ### ws-spring-boot-starter 
-广播: `/topic/*` or `/queue/*`
-点对点: `/user/*`
- 
+- 广播: `/topic/*` or `/queue/*`
+- 点对点: `/user/*`.
+
+```tsx
+export default () => {
+  let ref = useRef();
+  let sendMessage = () => {
+    // @ts-ignore
+    ref?.sendMessage('/app/index', `Hello, ${new Date()}`);
+  };
+  let sendAllMessage = () => {
+    // @ts-ignore
+    ref?.sendMessage('/app/all', `Hello, ${new Date()}`);
+  };
+
+
+  return (<Page>
+    <SockJsClient url={'http://127.0.0.1:8080/ws?ticket=1111'}
+                  topics={['/queue/all', '/user/queue/errors']}
+                  debug={true}
+                  onConnectFailure={console.error}
+                  onMessage={console.log}
+                  ref={(c: any) => ref = c} />
+    <Button onClick={sendMessage}>发送</Button>
+    <Button onClick={sendAllMessage}>发送 ALL</Button>
+  </Page>);
+};
+``` 
 
 
 ##
